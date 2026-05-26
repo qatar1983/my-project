@@ -1,0 +1,13 @@
+# Kinetic Iron
+
+## A Design Philosophy
+
+Form lives in the boundary between tension and release. Every shape on the plane carries weight—not metaphorically, but physically. Geometry that pushes against geometry. Blocks that resist, compress, and fracture under their own mass. The composition never rests. It strains. Space is not emptiness but potential energy coiled between objects, painstakingly calibrated so that every millimeter of distance between forms communicates exactly the right magnitude of force.
+
+Color is temperature and velocity. Deep, almost-black charcoal acts as the foundational mass—the iron itself. Against it, a searing orange-red tears through like friction heat, the color of metal under stress. These two tones are placed with the obsessive precision of a master craftsman who understands that a single pixel of bleed destroys the tension. Accent green appears as a wound—sharp, clinical, alive—marking where energy escapes the system. No gradients. No transitions. Only absolute temperature differentials.
+
+Scale performs hierarchy through physical dominance. One typographic element towers. It is not readable first—it is felt first, its mass pressing against the frame before the eye deciphers meaning. Below it, secondary text exists in extreme reduction, a whispered counterpoint to the monument above. The ratio between largest and smallest elements is not chosen for legibility but for drama—the same drama of standing beneath something vast and knowing you are small. Every character, every weight, every tracking value is the result of countless refinements until only one configuration was undeniably correct.
+
+Composition follows the diagonal line of effort—never horizontal ease, never vertical repose. Elements are set at angles that suggest interrupted momentum, a freeze-frame of something already in motion. Geometric shapes—slashes, wedges, fragments—act as kinetic remnants. They appear to have arrived from somewhere off-canvas and will continue beyond the frame. The viewer catches only a slice of a larger motion. This is the product of deep spatial expertise: knowing precisely where to interrupt a trajectory so it implies infinite continuation.
+
+Texture enters through systematic repetition. Fine grid structures, barely visible, build like muscle fiber beneath the surface—meticulous accumulation of marks that reward close examination. The work appears to have been labored over with painstaking care, each layer added and refined until the surface breathes with contained energy. Nothing was placed quickly. Nothing was placed without reason. This is the work of someone at the absolute top of their craft, where every decision—including the decision to leave something unchanged—reflects mastery.

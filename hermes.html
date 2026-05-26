@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Hermes Agent — A.S. IT Owl</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at 18% 18%, rgba(255, 190, 80, .22), transparent 28%),
+        radial-gradient(circle at 82% 8%, rgba(100, 90, 255, .24), transparent 32%),
+        linear-gradient(135deg, #0b1020 0%, #151229 44%, #241025 100%);
+      color: #f8efe0;
+      overflow-x: hidden;
+    }
+    .page {
+      width: min(1120px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 34px 0 46px;
+    }
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 16px;
+      border: 1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.06);
+      backdrop-filter: blur(18px);
+      border-radius: 22px;
+      box-shadow: 0 24px 80px rgba(0,0,0,.25);
+    }
+    .brand { display: flex; gap: 12px; align-items: center; font-weight: 800; letter-spacing: .2px; }
+    .logo {
+      width: 42px; height: 42px; border-radius: 14px;
+      display: grid; place-items: center;
+      background: linear-gradient(135deg, #ffbd59, #ff6b6b 48%, #7c5cff);
+      color: #120a1d; font-size: 22px;
+      box-shadow: 0 12px 38px rgba(255, 140, 80, .32);
+    }
+    .nav-links { display: flex; gap: 10px; align-items: center; }
+    .nav-links a {
+      color: rgba(248,239,224,.72); text-decoration: none; font-size: 14px;
+      padding: 10px 12px; border-radius: 999px; transition: .2s ease;
+    }
+    .nav-links a:hover { color: #fff; background: rgba(255,255,255,.09); }
+    .hero {
+      display: grid;
+      grid-template-columns: 1.05fr .95fr;
+      gap: 34px;
+      align-items: center;
+      padding: 74px 0 46px;
+    }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 8px 12px; border-radius: 999px;
+      background: rgba(255, 189, 89, .12);
+      border: 1px solid rgba(255, 189, 89, .25);
+      color: #ffd28a; font-size: 13px; font-weight: 700;
+      margin-bottom: 18px;
+    }
+    h1 {
+      font-size: clamp(46px, 7vw, 92px);
+      line-height: .92;
+      letter-spacing: -4px;
+      max-width: 780px;
+    }
+    .gradient-text {
+      background: linear-gradient(100deg, #fff1cf, #ffbd59 42%, #ff7b9c 72%, #9f8cff);
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+    .subtitle {
+      margin-top: 22px;
+      color: rgba(248,239,224,.74);
+      font-size: 19px;
+      line-height: 1.7;
+      max-width: 620px;
+    }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+    button, .button {
+      border: 0; cursor: pointer; text-decoration: none;
+      padding: 14px 18px; border-radius: 16px;
+      font-weight: 800; font-size: 15px;
+      transition: transform .18s ease, box-shadow .18s ease, background .18s ease;
+    }
+    .primary {
+      color: #180d1a; background: #ffbd59;
+      box-shadow: 0 16px 46px rgba(255,189,89,.32);
+    }
+    .secondary {
+      color: #f8efe0; background: rgba(255,255,255,.08);
+      border: 1px solid rgba(255,255,255,.14);
+    }
+    button:hover, .button:hover { transform: translateY(-2px); }
+    .terminal-card {
+      position: relative;
+      border-radius: 28px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,.13);
+      background: rgba(5, 8, 18, .76);
+      box-shadow: 0 34px 110px rgba(0,0,0,.5);
+    }
+    .term-top {
+      height: 48px; display: flex; align-items: center; gap: 8px;
+      padding: 0 16px; background: rgba(255,255,255,.07);
+      border-bottom: 1px solid rgba(255,255,255,.08);
+    }
+    .dot { width: 12px; height: 12px; border-radius: 50%; background: #ff5f57; }
+    .dot:nth-child(2) { background: #ffbd2e; }
+    .dot:nth-child(3) { background: #28c840; }
+    pre {
+      padding: 24px;
+      white-space: pre-wrap;
+      color: #d9ffe9;
+      font-size: 14px;
+      line-height: 1.72;
+    }
+    .prompt { color: #ffbd59; }
+    .ok { color: #77ffb2; }
+    .muted { color: rgba(248,239,224,.55); }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-top: 24px;
+    }
+    .card {
+      padding: 22px;
+      min-height: 182px;
+      border-radius: 24px;
+      background: rgba(255,255,255,.075);
+      border: 1px solid rgba(255,255,255,.12);
+      backdrop-filter: blur(18px);
+      transition: transform .2s ease, background .2s ease;
+    }
+    .card:hover { transform: translateY(-4px); background: rgba(255,255,255,.105); }
+    .icon { font-size: 27px; margin-bottom: 14px; }
+    .card h3 { font-size: 17px; margin-bottom: 10px; }
+    .card p { color: rgba(248,239,224,.67); line-height: 1.55; font-size: 14px; }
+    .status {
+      margin-top: 26px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+    .panel {
+      border-radius: 26px;
+      padding: 24px;
+      background: rgba(255,255,255,.07);
+      border: 1px solid rgba(255,255,255,.12);
+    }
+    .panel h2 { font-size: 22px; margin-bottom: 16px; }
+    .list { display: grid; gap: 12px; }
+    .row { display: flex; justify-content: space-between; gap: 18px; color: rgba(248,239,224,.7); }
+    .pill { color: #77ffb2; font-weight: 800; }
+    footer { margin-top: 34px; color: rgba(248,239,224,.52); text-align: center; font-size: 13px; }
+    @media (max-width: 900px) {
+      .hero, .status { grid-template-columns: 1fr; }
+      .cards { grid-template-columns: repeat(2, 1fr); }
+      .nav-links { display: none; }
+    }
+    @media (max-width: 560px) {
+      h1 { letter-spacing: -2px; }
+      .cards { grid-template-columns: 1fr; }
+      .actions { flex-direction: column; }
+      .button, button { width: 100%; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <nav>
+      <div class="brand"><div class="logo">⚡</div><span>Hermes for A.S.</span></div>
+      <div class="nav-links">
+        <a href="#spells">Spells</a>
+        <a href="#status">Status</a>
+        <a href="#owl">Telegram Owl</a>
+      </div>
+    </nav>
+
+    <section class="hero">
+      <div>
+        <div class="eyebrow">🦉 Muggle IT command tower online</div>
+        <h1>Run your studio with <span class="gradient-text">Hermes Agent</span>.</h1>
+        <p class="subtitle">A warm command dashboard for HMC Studios / A.S. — tools, skills, Telegram owl routing, scheduled enchantments, and practical IT spells in one place.</p>
+        <div class="actions">
+          <button class="primary" id="castSpell">Cast status spell</button>
+          <a class="button secondary" href="https://hermes-agent.nousresearch.com/docs/" target="_blank" rel="noreferrer">Open docs</a>
+        </div>
+      </div>
+
+      <div class="terminal-card" id="owl">
+        <div class="term-top"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+        <pre id="terminal"><span class="prompt">ron@tower</span> hermes gateway status
+<span class="ok">✓ Telegram owl configured</span>
+<span class="ok">✓ Gateway running manually</span>
+<span class="muted">Bot: @Hermes3030_bot</span>
+
+<span class="prompt">ron@tower</span> ready for the next spell...</pre>
+      </div>
+    </section>
+
+    <section class="cards" id="spells">
+      <article class="card"><div class="icon">🪄</div><h3>Tools as wands</h3><p>Terminal, files, browser, search, and integrations ready for diagnosis before action.</p></article>
+      <article class="card"><div class="icon">📚</div><h3>Spellbook entries</h3><p>Reusable Hermes skills for repeatable work, marketing, Claude Code, and studio workflows.</p></article>
+      <article class="card"><div class="icon">⏱️</div><h3>Enchantments</h3><p>Scheduled jobs for reminders, reports, checks, and automated follow-up tasks.</p></article>
+      <article class="card"><div class="icon">🧠</div><h3>Pensieve</h3><p>Persistent memory for durable studio preferences, operator context, and A.S. conventions.</p></article>
+    </section>
+
+    <section class="status" id="status">
+      <div class="panel">
+        <h2>Current setup</h2>
+        <div class="list">
+          <div class="row"><span>Operator</span><span class="pill">DevWolf8 / wolf</span></div>
+          <div class="row"><span>Studio</span><span class="pill">HMC Studios / A.S.</span></div>
+          <div class="row"><span>Owl</span><span class="pill">Telegram</span></div>
+          <div class="row"><span>Mode</span><span class="pill">Read manuals first</span></div>
+        </div>
+      </div>
+      <div class="panel">
+        <h2>Ron rule</h2>
+        <p class="subtitle" style="margin:0;font-size:16px;">Plain result first, Weasley flavour second. No guessing credentials, no destructive wallops, and no winging it. Dad would have gone spare for a dashboard like this.</p>
+      </div>
+    </section>
+
+    <footer>Built as a single-file HTML mockup. Open locally, tweak freely, and promote it into a real app if the spell feels right.</footer>
+  </main>
+
+  <script>
+    const button = document.getElementById('castSpell');
+    const terminal = document.getElementById('terminal');
+    button.addEventListener('click', () => {
+      terminal.innerHTML = '<span class="prompt">ron@tower</span> cast status-spell\n<span class="ok">✓ Dashboard responding</span>\n<span class="ok">✓ Owl route visible</span>\n<span class="ok">✓ Spellbook shelf stocked</span>\n<span class="muted">Right then, wolf — looks tidy from here.</span>';
+      button.textContent = 'Status spell cast ✓';
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,1532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Beautiful Maid - Visual Storyboard</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: #1a1a1a;
+            color: #e0e0e0;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            padding: 40px 20px;
+            background: linear-gradient(135deg, #2c1810 0%, #1a1a1a 100%);
+            border-bottom: 3px solid #d4a574;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            color: #d4a574;
+            margin-bottom: 10px;
+            letter-spacing: 2px;
+        }
+
+        .header .subtitle {
+            font-size: 1.2em;
+            color: #b8860b;
+            margin-bottom: 20px;
+        }
+
+        .header .meta {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            font-size: 0.9em;
+            color: #888;
+        }
+
+        .header .meta span {
+            background: rgba(212, 165, 116, 0.1);
+            padding: 5px 15px;
+            border-radius: 20px;
+            border: 1px solid rgba(212, 165, 116, 0.3);
+        }
+
+        /* Scene Card */
+        .scene-card {
+            background: #2a2a2a;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            overflow: hidden;
+            border: 1px solid #3a3a3a;
+            page-break-inside: avoid;
+        }
+
+        .scene-header {
+            background: linear-gradient(90deg, #2c1810 0%, #1a1a1a 100%);
+            padding: 15px 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid #d4a574;
+        }
+
+        .scene-header h2 {
+            color: #d4a574;
+            font-size: 1.3em;
+        }
+
+        .scene-time {
+            background: #d4a574;
+            color: #1a1a1a;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.9em;
+        }
+
+        .scene-content {
+            padding: 25px;
+        }
+
+        /* Image Placeholder */
+        .image-placeholder {
+            width: 100%;
+            aspect-ratio: 16/9;
+            background: #1a1a1a;
+            border: 2px dashed #555;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .image-placeholder::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, #1a1a1a 25%, #2a2a2a 25%, #2a2a2a 50%, #1a1a1a 50%, #1a1a1a 75%, #2a2a2a 75%);
+            background-size: 20px 20px;
+            opacity: 0.3;
+        }
+
+        .image-placeholder span {
+            position: relative;
+            z-index: 1;
+            color: #666;
+            font-size: 1.1em;
+            text-align: center;
+        }
+
+        .image-placeholder img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            position: absolute;
+            top: 0;
+            left: 0;
+        }
+
+        /* Technical Details Grid */
+        .tech-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .tech-item {
+            background: #1a1a1a;
+            padding: 12px 15px;
+            border-radius: 8px;
+            border-left: 3px solid #d4a574;
+        }
+
+        .tech-item .label {
+            font-size: 0.8em;
+            color: #888;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 5px;
+        }
+
+        .tech-item .value {
+            color: #e0e0e0;
+            font-size: 0.95em;
+        }
+
+        /* Narrative Section */
+        .narrative {
+            background: #1a1a1a;
+            padding: 15px 20px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            border-left: 3px solid #b8860b;
+        }
+
+        .narrative .label {
+            font-size: 0.8em;
+            color: #b8860b;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+        }
+
+        .narrative .text {
+            color: #ccc;
+            font-size: 0.95em;
+        }
+
+        /* AI Parameters */
+        .ai-params {
+            background: #1a1a1a;
+            padding: 15px 20px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.85em;
+        }
+
+        .ai-params .label {
+            font-size: 0.8em;
+            color: #888;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+
+        .ai-params code {
+            color: #4fc3f7;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .ai-params .negative {
+            color: #ef5350;
+        }
+
+        /* Notes Section */
+        .notes {
+            background: #1a1a1a;
+            padding: 15px 20px;
+            border-radius: 8px;
+            border: 1px dashed #555;
+        }
+
+        .notes .label {
+            font-size: 0.8em;
+            color: #888;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+        }
+
+        .notes textarea {
+            width: 100%;
+            min-height: 60px;
+            background: #2a2a2a;
+            border: 1px solid #444;
+            border-radius: 6px;
+            padding: 10px;
+            color: #e0e0e0;
+            font-family: inherit;
+            font-size: 0.9em;
+            resize: vertical;
+        }
+
+        /* Transition Arrow */
+        .transition {
+            text-align: center;
+            padding: 20px;
+            color: #666;
+            font-size: 0.9em;
+        }
+
+        .transition::before {
+            content: '↓';
+            display: block;
+            font-size: 1.5em;
+            color: #d4a574;
+            margin-bottom: 5px;
+        }
+
+        /* Character Reference Section */
+        .character-section {
+            background: #2a2a2a;
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 30px;
+            border: 1px solid #3a3a3a;
+        }
+
+        .character-section h2 {
+            color: #d4a574;
+            text-align: center;
+            margin-bottom: 25px;
+            font-size: 1.5em;
+        }
+
+        .character-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .character-card {
+            background: #1a1a1a;
+            border-radius: 10px;
+            overflow: hidden;
+            border: 1px solid #3a3a3a;
+        }
+
+        .character-image {
+            width: 100%;
+            aspect-ratio: 1;
+            background: #2a2a2a;
+            border-bottom: 2px solid #d4a574;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #666;
+        }
+
+        .character-info {
+            padding: 15px;
+        }
+
+        .character-info h3 {
+            color: #d4a574;
+            font-size: 1.1em;
+            margin-bottom: 5px;
+        }
+
+        .character-info .role {
+            color: #888;
+            font-size: 0.85em;
+            margin-bottom: 10px;
+        }
+
+        .character-info .detail {
+            font-size: 0.85em;
+            color: #ccc;
+            margin-bottom: 5px;
+        }
+
+        .character-info .detail strong {
+            color: #b8860b;
+        }
+
+        /* Color Palette Section */
+        .palette-section {
+            background: #2a2a2a;
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 30px;
+            border: 1px solid #3a3a3a;
+        }
+
+        .palette-section h2 {
+            color: #d4a574;
+            text-align: center;
+            margin-bottom: 25px;
+            font-size: 1.5em;
+        }
+
+        .palette-flow {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .palette-item {
+            text-align: center;
+        }
+
+        .palette-color {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            margin: 0 auto 8px;
+            border: 2px solid #444;
+        }
+
+        .palette-label {
+            font-size: 0.8em;
+            color: #888;
+        }
+
+        .palette-hex {
+            font-size: 0.75em;
+            color: #666;
+            font-family: monospace;
+        }
+
+        /* Revision Table */
+        .revision-section {
+            background: #2a2a2a;
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 30px;
+            border: 1px solid #3a3a3a;
+        }
+
+        .revision-section h2 {
+            color: #d4a574;
+            text-align: center;
+            margin-bottom: 25px;
+            font-size: 1.5em;
+        }
+
+        .revision-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .revision-table th,
+        .revision-table td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #3a3a3a;
+        }
+
+        .revision-table th {
+            background: #1a1a1a;
+            color: #d4a574;
+            font-size: 0.85em;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .revision-table td {
+            color: #ccc;
+            font-size: 0.9em;
+        }
+
+        .revision-table tr:hover {
+            background: rgba(212, 165, 116, 0.05);
+        }
+
+        .severity-critical { color: #ef5350; }
+        .severity-moderate { color: #ffa726; }
+        .severity-minor { color: #66bb6a; }
+
+        /* Checklist */
+        .checklist-section {
+            background: #2a2a2a;
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 30px;
+            border: 1px solid #3a3a3a;
+        }
+
+        .checklist-section h2 {
+            color: #d4a574;
+            text-align: center;
+            margin-bottom: 25px;
+            font-size: 1.5em;
+        }
+
+        .checklist {
+            list-style: none;
+        }
+
+        .checklist li {
+            padding: 10px 15px;
+            margin-bottom: 8px;
+            background: #1a1a1a;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .checklist li::before {
+            content: '☐';
+            color: #d4a574;
+            font-size: 1.2em;
+        }
+
+        .checklist li.checked::before {
+            content: '☑';
+        }
+
+        /* Print Styles */
+        @media print {
+            body {
+                background: white;
+                color: black;
+            }
+
+            .container {
+                max-width: 100%;
+                padding: 0;
+            }
+
+            .header {
+                background: white;
+                border-bottom: 2px solid #333;
+            }
+
+            .header h1 {
+                color: #333;
+            }
+
+            .header .subtitle {
+                color: #666;
+            }
+
+            .header .meta span {
+                background: #f5f5f5;
+                border: 1px solid #ddd;
+                color: #333;
+            }
+
+            .scene-card {
+                background: white;
+                border: 1px solid #ddd;
+                page-break-inside: avoid;
+            }
+
+            .scene-header {
+                background: #f5f5f5;
+                border-bottom: 2px solid #333;
+            }
+
+            .scene-header h2 {
+                color: #333;
+            }
+
+            .scene-time {
+                background: #333;
+                color: white;
+            }
+
+            .scene-content {
+                padding: 15px;
+            }
+
+            .image-placeholder {
+                background: #f5f5f5;
+                border: 2px dashed #ccc;
+            }
+
+            .image-placeholder span {
+                color: #999;
+            }
+
+            .tech-item,
+            .narrative,
+            .ai-params,
+            .notes {
+                background: #f9f9f9;
+            }
+
+            .tech-item {
+                border-left-color: #333;
+            }
+
+            .narrative {
+                border-left-color: #666;
+            }
+
+            .ai-params code {
+                color: #0066cc;
+            }
+
+            .ai-params .negative {
+                color: #cc0000;
+            }
+
+            .notes textarea {
+                background: white;
+                border: 1px solid #ccc;
+            }
+
+            .character-section,
+            .palette-section,
+            .revision-section,
+            .checklist-section {
+                background: white;
+                border: 1px solid #ddd;
+            }
+
+            .character-section h2,
+            .palette-section h2,
+            .revision-section h2,
+            .checklist-section h2 {
+                color: #333;
+            }
+
+            .character-card {
+                background: #f9f9f9;
+                border: 1px solid #ddd;
+            }
+
+            .character-image {
+                background: #eee;
+                border-bottom: 2px solid #333;
+            }
+
+            .character-info h3 {
+                color: #333;
+            }
+
+            .character-info .role {
+                color: #666;
+            }
+
+            .character-info .detail {
+                color: #333;
+            }
+
+            .character-info .detail strong {
+                color: #666;
+            }
+
+            .revision-table th {
+                background: #f5f5f5;
+                color: #333;
+            }
+
+            .revision-table td {
+                color: #333;
+            }
+
+            .checklist li {
+                background: #f9f9f9;
+            }
+
+            .checklist li::before {
+                color: #333;
+            }
+
+            .transition {
+                color: #999;
+            }
+
+            .transition::before {
+                color: #333;
+            }
+
+            .palette-color {
+                border: 2px solid #ccc;
+            }
+
+            .palette-label {
+                color: #333;
+            }
+
+            .palette-hex {
+                color: #666;
+            }
+
+            .severity-critical { color: #cc0000; }
+            .severity-moderate { color: #cc6600; }
+            .severity-minor { color: #006600; }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.8em;
+            }
+
+            .tech-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .character-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .palette-flow {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>THE BEAUTIFUL MAID</h1>
+            <div class="subtitle">Visual Storyboard Template</div>
+            <div class="meta">
+                <span>Total Scenes: 10</span>
+                <span>Aspect Ratio: 16:9</span>
+                <span>Style: Cinematic</span>
+                <span>Period: 1970s-80s</span>
+                <span>Location: Kuwait</span>
+                <span>Language: Arabic</span>
+            </div>
+        </div>
+
+        <!-- Character References -->
+        <div class="character-section">
+            <h2>CHARACTER REFERENCES</h2>
+            <div class="character-grid">
+                <div class="character-card">
+                    <div class="character-image">[ABU YOUSEF IMAGE]</div>
+                    <div class="character-info">
+                        <h3>Abu Yousef</h3>
+                        <div class="role">Father / Family Patriarch</div>
+                        <div class="detail"><strong>Age:</strong> 50s</div>
+                        <div class="detail"><strong>Dress:</strong> Traditional Kuwaiti dishdasha & ghutra</div>
+                        <div class="detail"><strong>Expression:</strong> Warm, fatherly, kind</div>
+                        <div class="detail"><strong>AI Ref:</strong> --cref [URL] --cw 80</div>
+                    </div>
+                </div>
+                <div class="character-card">
+                    <div class="character-image">[FARAH IMAGE]</div>
+                    <div class="character-info">
+                        <h3>Farah</h3>
+                        <div class="role">The Beautiful Maid</div>
+                        <div class="detail"><strong>Age:</strong> 16-18</div>
+                        <div class="detail"><strong>Dress:</strong> Simple, modest clothing</div>
+                        <div class="detail"><strong>Expression:</strong> Innocent, gentle, pure</div>
+                        <div class="detail"><strong>AI Ref:</strong> --cref [URL] --cw 90</div>
+                    </div>
+                </div>
+                <div class="character-card">
+                    <div class="character-image">[YOUSEF IMAGE]</div>
+                    <div class="character-info">
+                        <h3>Yousef</h3>
+                        <div class="role">Son / Hero</div>
+                        <div class="detail"><strong>Age:</strong> Early 20s</div>
+                        <div class="detail"><strong>Dress:</strong> Western modern clothing</div>
+                        <div class="detail"><strong>Expression:</strong> Confident, principled</div>
+                        <div class="detail"><strong>AI Ref:</strong> --cref [URL] --cw 85</div>
+                    </div>
+                </div>
+                <div class="character-card">
+                    <div class="character-image">[MOTHER IMAGE]</div>
+                    <div class="character-info">
+                        <h3>Mother (Wife)</h3>
+                        <div class="role">Antagonist / Jealous Wife</div>
+                        <div class="detail"><strong>Age:</strong> 40s</div>
+                        <div class="detail"><strong>Dress:</strong> Elegant traditional Kuwaiti</div>
+                        <div class="detail"><strong>Expression:</strong> Sharp, severe, suspicious</div>
+                        <div class="detail"><strong>AI Ref:</strong> --cref [URL] --cw 80</div>
+                    </div>
+                </div>
+                <div class="character-card">
+                    <div class="character-image">[NARRATOR IMAGE]</div>
+                    <div class="character-info">
+                        <h3>Narrator</h3>
+                        <div class="role">Storyteller</div>
+                        <div class="detail"><strong>Age:</strong> 40s</div>
+                        <div class="detail"><strong>Dress:</strong> Modern casual, glasses</div>
+                        <div class="detail"><strong>Expression:</strong> Serious, reflective</div>
+                        <div class="detail"><strong>AI Ref:</strong> --cref [URL] --cw 75</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Color Palette -->
+        <div class="palette-section">
+            <h2>COLOR PALETTE PROGRESSION</h2>
+            <div class="palette-flow">
+                <div class="palette-item">
+                    <div class="palette-color" style="background: #D4A574;"></div>
+                    <div class="palette-label">Scene 1</div>
+                    <div class="palette-hex">#D4A574</div>
+                    <div class="palette-label">Warm Amber</div>
+                </div>
+                <div class="palette-item">
+                    <div class="palette-color" style="background: #FFD700;"></div>
+                    <div class="palette-label">Scene 2</div>
+                    <div class="palette-hex">#FFD700</div>
+                    <div class="palette-label">Golden Rich</div>
+                </div>
+                <div class="palette-item">
+                    <div class="palette-color" style="background: #4682B4;"></div>
+                    <div class="palette-label">Scene 3</div>
+                    <div class="palette-hex">#4682B4</div>
+                    <div class="palette-label">Cool Blue</div>
+                </div>
+                <div class="palette-item">
+                    <div class="palette-color" style="background: #FF8C00;"></div>
+                    <div class="palette-label">Scene 4</div>
+                    <div class="palette-hex">#FF8C00</div>
+                    <div class="palette-label">Golden Hour</div>
+                </div>
+                <div class="palette-item">
+                    <div class="palette-color" style="background: linear-gradient(90deg, #FF8C00 50%, #4682B4 50%);"></div>
+                    <div class="palette-label">Scene 5</div>
+                    <div class="palette-hex">Split</div>
+                    <div class="palette-label">Warm/Cool</div>
+                </div>
+                <div class="palette-item">
+                    <div class="palette-color" style="background: #FF6347;"></div>
+                    <div class="palette-label">Scene 6</div>
+                    <div class="palette-hex">#FF6347</div>
+                    <div class="palette-label">Candlelight</div>
+                </div>
+                <div class="palette-item">
+                    <div class="palette-color" style="background: #2F4F4F;"></div>
+                    <div class="palette-label">Scene 7</div>
+                    <div class="palette-hex">#2F4F4F</div>
+                    <div class="palette-label">Dark Noir</div>
+                </div>
+                <div class="palette-item">
+                    <div class="palette-color" style="background: #708090;"></div>
+                    <div class="palette-label">Scene 8</div>
+                    <div class="palette-hex">#708090</div>
+                    <div class="palette-label">Courtroom</div>
+                </div>
+                <div class="palette-item">
+                    <div class="palette-color" style="background: #FF4500;"></div>
+                    <div class="palette-label">Scene 9</div>
+                    <div class="palette-hex">#FF4500</div>
+                    <div class="palette-label">Triumph</div>
+                </div>
+                <div class="palette-item">
+                    <div class="palette-color" style="background: #FFD700;"></div>
+                    <div class="palette-label">Scene 10</div>
+                    <div class="palette-hex">#FFD700</div>
+                    <div class="palette-label">Golden Romance</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Scenes -->
+        <!-- Scene 1 -->
+        <div class="scene-card">
+            <div class="scene-header">
+                <h2>SCENE 1 — The Personal Introduction</h2>
+                <span class="scene-time">00:01</span>
+            </div>
+            <div class="scene-content">
+                <div class="image-placeholder">
+                    <span>📷 Insert Generated Image Here<br>1920 × 1080px (16:9)</span>
+                </div>
+                <div class="narrative">
+                    <div class="label">Narrative</div>
+                    <div class="text">Storyteller introduces personal connection to the story, sharing a memory from 18 years ago about a Kuwaiti reviewer who came as a maid and stayed.</div>
+                </div>
+                <div class="tech-grid">
+                    <div class="tech-item">
+                        <div class="label">Camera</div>
+                        <div class="value">50mm prime, eye-level, 15° off-center</div>
+                    </div>
+                    <div class="tech-item">
+                        <div class="label">Lighting</div>
+                        <div class="value">Three-point, warm key (3200K), soft fill, rim light</div>
+                    </div>
+                    <div class="tech-item">
+                        <div class="label">Composition</div>
+                        <div class="value">Rule of thirds, subject on right third</div>
+                    </div>
+                    <div class="tech-item">
+                        <div class="label">Depth of Field</div>
+                        <div class="value">Shallow f/2.8, background blurred</div>
+                    </div>
+                    <div class="tech-item">
+                        <div class="label">Color Grade</div>
+                        <div class="value">Warm amber, Kodak Portra emulation</div>
+                    </div>
+                    <div class="tech-item">
+                        <div class="label">Mood</div>
+                        <div class="value">Intimate, reflective, storytelling</div>
+                    </div>
+                </div>
+                <div class="ai-params">
+                    <div class="label">AI Parameters</div>
+                    <code>Midjourney: --ar 16:9 --v 6 --style raw --s 150</code>
+                    <code class="negative">Negative: --no text, watermark, cartoon, anime, illustration</code>
+                    <code>DALL-E 3: Add "photorealistic cinematic portrait, professional photography"</code>
+                    <code>Flux: Add "photorealistic, 50mm lens, f/2.8, professional studio photography"</code>
+                </div>
+                <div class="notes">
+                    <div class="label">Notes & Revisions</div>
+                    <textarea placeholder="Add your notes here..."></textarea>
+                </div>
+            </div>
+        </div>
+
+        <div class="transition">Transition: Fade to archival footage</div>
+
+        <!-- Scene 2 -->
+        <div class="scene-card">
+            <div class="scene-header">
+                <h2>SCENE 2 — The Wealthy Kuwaiti Family</h2>
+                <span class="scene-time">04:26</span>
+            </div>
+            <div class="scene-content">
+                <div class="image-placeholder">
+                    <span>📷 Insert Generated Image Here<br>1920 × 1080px (16:9)</span>
+                </div>
+                <div class="narrative">
+                    <div class="label">Narrative</div>
+                    <div class="text">Introduce Abu Yousef's wealthy family in late 1970s Kuwait. The patriarch, his elegant wife, and their son Yousef preparing to study abroad in Britain (1983).</div>
+                </div>
+                <div class="tech-grid">
+                    <div class="tech-item">
+                        <div class="label">Camera</div>
+                        <div class="value">35mm wide, slightly elevated 10°</div>
+                    </div>
+                    <div class="tech-item">
+                        <div class="label">Lighting</div>
+                        <div class="value">Natural window light, warm practicals</div>
+                    </div>
+                    <div class="tech-item">
+                        <div class="label">Composition</div>
+                        <div class="value">Triangular, father at apex</div>
+                    </div>
+                    <div class="tech-item">
+                        <div class="label">Depth of Field</div>
+                        <div class="value">Medium f/5.6, all family in focus</div>
+                    </div>
+                    <div class="tech-item">
+                        <div class="label">Color Grade</div>
+                        <div class="value">Rich golden, saturated warm colors</div>
+                    </div>
+                    <div class="tech-item">
+                        <div class="label">Mood</div>
+                        <div class="value">Prosperous, familial, nostalgic</div>
+                    </div>
+                </div>
+                <div class="ai-params">
+                    <div class="label">AI Parameters</div>
+                    <code>Midjourney: --ar 16:9 --v 6 --style raw --s 200</code>
+                    <code class="negative">Negative: --no text, watermark, cartoon, anime, modern furniture, plastic</code>
+                    <code>DALL-E 3: Add "1970s period drama, authentic Kuwaiti interior, vintage photography"</code>
+                    <code>Flux: Add "photorealistic, 35mm lens, period drama, 1970s aesthetic"</code>
+                </div>
+                <div class="notes">
+                    <div class="label">Notes & Revisions</div>
+                    <textarea placeholder="Add your notes here..."></textarea>
+                </div>
+            </div>
+        </div>
+
+        <div class="transition">Transition: Phone rings, cut to night scene</div>
+
+        <!-- Scene 3 -->
+        <div class="scene-card">
+            <div class="scene-header">
+                <h2>SCENE 3 — The Friend's Desperate Call</h2>
+                <span class="scene-time">06:36</span>
+            </div>
+            <div class="scene-content">
+                <div class="image-placeholder">
+                    <span>📷 Insert Generated Image Here<br>1920 × 1080px (16:9)</span>
+                </div>
+                <div class="narrative">
+                    <div class="label">Narrative</div>
+                    <div class="text">Abu Yousef receives a desperate late-night call from his bankrupt, sick friend asking him to take in his daughter Farah as a maid to save her from abuse.</div>
+                </div>
+                <div class="tech-grid">
+                    <div class="tech-item">
+                        <div class="label">Camera</div>
+                        <div class="value">Split-screen, both sides eye-level</div>
+                    </div>
+                    <div class="tech-item">
+                        <div class="label">Lighting</div>
+                        <div class="value">Left: chiaroscuro lamp; Right: cool fluorescent</div>
+                    </div>
+                    <div class="tech-item">
+                        <div class="label">Composition</div>
+                        <div class="value">Vertical split, warm vs cool contrast</div>
+                    </div>
+                    <div class="tech-item">
+                        <div class="label">Depth of Field</div>
+                        <div class="value">Shallow f/2.8 both sides</div>
+                    </div>
+                    <div class="tech-item">
+                        <div class="label">Color Grade</div>
+                        <div class="value">Left: warm amber; Right: cool blue-green</div>
+                    </div>
+                    <div class="tech-item">
+                        <div class="label">Mood</div>
+                        <div class="value">Tension, desperation, urgency</div>
+                    </div>
+                </div>
+                <div class="ai-params">
+                    <div class="label">AI Parameters</div>
+                    <code>Midjourney: --ar 16:9 --v 6 --style raw --s 250</code>
+                    <code class="negative">Negative: --no text, watermark, cartoon, anime, bright lighting, cheerful</code>
+                    <code>DALL-E 3: Add "dramatic split composition, cinematic tension, emotional storytelling"</code>
+                    <code>Flux: Add "photorealistic, dramatic lighting, split composition, cinematic"</code>
+                </div>
+                <div class="notes">
+                    <div class="label">Notes & Revisions</div>
+                    <textarea placeholder="Add your notes here..."></textarea>
+                </div>
+            </div>
+        </div>
+
+        <div class="transition">Transition: Airport arrival, bright daylight</div>
+
+        <!-- Scene 4 -->
+        <div class="scene-card">
+            <div class="scene-header">
+                <h2>SCENE 4 — Farah's Arrival in Kuwait</h2>
+                <span class="scene-time">08:43</span>
+            </div>
+            <div class="scene-content">
+                <div class="image-placeholder">
+                    <span>📷 Insert Generated Image Here<br>1920 × 1080px (16:9)</span>
+                </div>
+                <div class="narrative">
+                    <div class="label">Narrative</div>
+                    <div class="text">16-year-old Farah arrives at Kuwait airport with a small suitcase, nervous but hopeful. Abu Yousef welcomes her with a warm, fatherly smile as his family looks on kindly.</div>
+                </div>
+                <div class="tech-grid">
+                    <div class="tech-item">
+                        <div class="label">Camera</div>
+                        <div class="value">50mm, slightly low angle 5°</div>
+                    </div>
+                    <div class="tech-item">
+                        <div class="label">Lighting</div>
+                        <div class="value">Soft daylight, warm fill, subtle backlight</div>
+                    </div>
+                    <div class="tech-item">
+                        <div class="label">Composition</div>
+                        <div class="value">Farah left third, Abu Yousef right third</div>
+                    </div>
+                    <div class="tech-item">
+                        <div class="label">Depth of Field</div>
+                        <div class="value">Medium-shallow f/4</div>
+                    </div>
+                    <div class="tech-item">
+                        <div class="label">Color Grade</div>
+                        <div class="value">Golden hour, Kodak Ektar palette</div>
+                    </div>
+                    <div class="tech-item">
+                        <div class="label">Mood</div>
+                        <div class="value">Hopeful, welcoming, new beginnings</div>
+                    </div>
+                </div>
+                <div class="ai-params">
+                    <div class="label">AI Parameters</div>
+                    <code>Midjourney: --ar 16:9 --v 6 --style raw --s 180</code>
+                    <code class="negative">Negative: --no text, watermark, cartoon, anime, modern airport, plastic</code>
+                    <code>DALL-E 3: Add "1980s Kuwait airport, vintage period drama, emotional welcome scene"</code>
+                    <code>Flux: Add "photorealistic, 1980s period drama, vintage airport, emotional moment"</code>
+                </div>
+                <div class="notes">
+                    <div class="label">Notes & Revisions</div>
+                    <textarea placeholder="Add your notes here..."></textarea>
+                </div>
+            </div>
+        </div>
+
+        <div class="transition">Transition: Time lapse, seasons change</div>
+
+        <!-- Scene 5 -->
+        <div class="scene-card">
+            <div class="scene-header">
+                <h2>SCENE 5 — The Wife's Growing Jealousy</h2>
+                <span class="scene-time">12:08</span>
+            </div>
+            <div class="scene-content">
+                <div class="image-placeholder">
+                    <span>📷 Insert Generated Image Here<br>1920 × 1080px (16:9)</span>
+                </div>
+                <div class="narrative">
+                    <div class="label">Narrative</div>
+                    <div class="text">The mother watches Farah with sharp, suspicious eyes from a doorway as Farah serves tea with an innocent smile. The contrast between cold jealousy and warm innocence builds tension.</div>
+                </div>
+                <div class="tech-grid">
+                    <div class="tech-item">
+                        <div class="label">Camera</div>
+                        <div class="value">85mm telephoto, over-the-shoulder</div>
+                    </div>
+                    <div class="tech-item">
+                        <div class="label">Lighting</div>
+                        <div class="value">Split: cool blue on wife, warm gold on Farah</div>
+                    </div>
+                    <div class="tech-item">
+                        <div class="label">Composition</div>
+                        <div class="value">Frame within frame, diagonal tension</div>
+                    </div>
+                    <div class="tech-item">
+                        <div class="label">Depth of Field</div>
+                        <div class="value">Shallow f/2.8, wife sharp, Farah soft</div>
+                    </div>
+                    <div class="tech-item">
+                        <div class="label">Color Grade</div>
+                        <div class="value">Split grading: cool vs warm</div>
+                    </div>
+                    <div class="tech-item">
+                        <div class="label">Mood</div>
+                        <div class="value">Tension, jealousy, underlying conflict</div>
+                    </div>
+                </div>
+                <div class="ai-params">
+                    <div class="label">AI Parameters</div>
+                    <code>Midjourney: --ar 16:9 --v 6 --style raw --s 300</code>
+                    <code class="negative">Negative: --no text, watermark, cartoon, anime, symmetrical lighting, happy</code>
+                    <code>DALL-E 3: Add "split lighting composition, dramatic tension, contrasting emotions"</code>
+                    <code>Flux: Add "photorealistic, split lighting, dramatic tension, contrasting emotions"</code>
+                </div>
+                <div class="notes">
+                    <div class="label">Notes & Revisions</div>
+                    <textarea placeholder="Add your notes here..."></textarea>
+                </div>
+            </div>
+        </div>
+
+        <div class="transition">Transition: Birthday party setup</div>
+
+        <!-- Scene 6 -->
+        <div class="scene-card">
+            <div class="scene-header">
+                <h2>SCENE 6 — The Birthday Celebration</h2>
+                <span class="scene-time">19:10</span>
+            </div>
+            <div class="scene-content">
+                <div class="image-placeholder">
+                    <span>📷 Insert Generated Image Here<br>1920 × 1080px (16:9)</span>
+                </div>
+                <div class="narrative">
+                    <div class="label">Narrative</div>
+                    <div class="text">A simple birthday celebration for Farah. Abu Yousef kisses her forehead fatherly as she blows out candles. In the shadows, the mother watches with dark envy, foreshadowing conflict.</div>
+                </div>
+                <div class="tech-grid">
+                    <div class="tech-item">
+                        <div class="label">Camera</div>
+                        <div class="value">50mm, eye-level, slightly angled</div>
+                    </div>
+                    <div class="tech-item">
+                        <div class="label">Lighting</div>
+                        <div class="value">Candlelight key, dramatic backlight, shadows</div>
+                    </div>
+                    <div class="tech-item">
+                        <div class="label">Composition</div>
+                        <div class="value">Triangular, cake at center</div>
+                    </div>
+                    <div class="tech-item">
+                        <div class="label">Depth of Field</div>
+                        <div class="value">Shallow f/2.8, mother blurred in background</div>
+                    </div>
+                    <div class="tech-item">
+                        <div class="label">Color Grade</div>
+                        <div class="value">Warm candlelight vs cool shadows</div>
+                    </div>
+                    <div class="tech-item">
+                        <div class="label">Mood</div>
+                        <div class="value">Joyful yet ominous, foreshadowing</div>
+                    </div>
+                </div>
+                <div class="ai-params">
+                    <div class="label">AI Parameters</div>
+                    <code>Midjourney: --ar 16:9 --v 6 --style raw --s 220</code>
+                    <code class="negative">Negative: --no text, watermark, cartoon, anime, bright party, balloons</code>
+                    <code>DALL-E 3: Add "intimate birthday scene, candlelight, dramatic shadows, foreshadowing"</code>
+                    <code>Flux: Add "photorealistic, candlelight, intimate scene, dramatic shadows"</code>
+                </div>
+                <div class="notes">
+                    <div class="label">Notes & Revisions</div>
+                    <textarea placeholder="Add your notes here..."></textarea>
+                </div>
+            </div>
+        </div>
+
+        <div class="transition">Transition: Dark night, sudden accusation</div>
+
+        <!-- Scene 7 -->
+        <div class="scene-card">
+            <div class="scene-header">
+                <h2>SCENE 7 — The Staged Theft</h2>
+                <span class="scene-time">23:20</span>
+            </div>
+            <div class="scene-content">
+                <div class="image-placeholder">
+                    <span> Insert Generated Image Here<br>1920 × 1080px (16:9)</span>
+                </div>
+                <div class="narrative">
+                    <div class="label">Narrative</div>
+                    <div class="text">The mother stages a theft, planting jewelry in Farah's room. Police search as Farah cries in innocence. Abu Yousef stands shocked in the doorway, heartbroken by the false accusation.</div>
+                </div>
+                <div class="tech-grid">
+                    <div class="tech-item">
+                        <div class="label">Camera</div>
+                        <div class="value">35mm wide, low angle 10°</div>
+                    </div>
+                    <div class="tech-item">
+                        <div class="label">Lighting</div>
+                        <div class="value">Harsh overhead, practical lamp, chiaroscuro</div>
+                    </div>
+                    <div class="tech-item">
+                        <div class="label">Composition</div>
+                        <div class="value">Diagonal tension, jewelry as focal point</div>
+                    </div>
+                    <div class="tech-item">
+                        <div class="label">Depth of Field</div>
+                        <div class="value">Medium f/5.6, room details visible</div>
+                    </div>
+                    <div class="tech-item">
+                        <div class="label">Color Grade</div>
+                        <div class="value">Desaturated cool, film noir aesthetic</div>
+                    </div>
+                    <div class="tech-item">
+                        <div class="label">Mood</div>
+                        <div class="value">Devastation, injustice, dramatic climax</div>
+                    </div>
+                </div>
+                <div class="ai-params">
+                    <div class="label">AI Parameters</div>
+                    <code>Midjourney: --ar 16:9 --v 6 --style raw --s 280</code>
+                    <code class="negative">Negative: --no text, watermark, cartoon, anime, bright lighting, clean room</code>
+                    <code>DALL-E 3: Add "film noir aesthetic, dramatic crime scene, high contrast, emotional devastation"</code>
+                    <code>Flux: Add "photorealistic, film noir, high contrast, dramatic crime scene"</code>
+                </div>
+                <div class="notes">
+                    <div class="label">Notes & Revisions</div>
+                    <textarea placeholder="Add your notes here..."></textarea>
+                </div>
+            </div>
+        </div>
+
+        <div class="transition">Transition: Courtroom doors open</div>
+
+        <!-- Scene 8 -->
+        <div class="scene-card">
+            <div class="scene-header">
+                <h2>SCENE 8 — The Courtroom Revelation</h2>
+                <span class="scene-time">30:04</span>
+            </div>
+            <div class="scene-content">
+                <div class="image-placeholder">
+                    <span>📷 Insert Generated Image Here<br>1920 × 1080px (16:9)</span>
+                </div>
+                <div class="narrative">
+                    <div class="label">Narrative</div>
+                    <div class="text">In the 1980s courtroom, Farah cries pleading innocence. Yousef stands at the witness stand and reveals the truth: he saw his mother plant the jewelry. The mother freezes in shock.</div>
+                </div>
+                <div class="tech-grid">
+                    <div class="tech-item">
+                        <div class="label">Camera</div>
+                        <div class="value">24mm wide → 85mm close-up push-in</div>
+                    </div>
+                    <div class="tech-item">
+                        <div class="label">Lighting</div>
+                        <div class="value">High windows, dramatic shafts of light</div>
+                    </div>
+                    <div class="tech-item">
+                        <div class="label">Composition</div>
+                        <div class="value">Symmetrical courtroom, Yousef centered</div>
+                    </div>
+                    <div class="tech-item">
+                        <div class="label">Depth of Field</div>
+                        <div class="value">Deep f/8 wide, shallow f/2.8 close</div>
+                    </div>
+                    <div class="tech-item">
+                        <div class="label">Color Grade</div>
+                        <div class="value">Cool neutral, period film look</div>
+                    </div>
+                    <div class="tech-item">
+                        <div class="label">Mood</div>
+                        <div class="value">Dramatic revelation, truth emerging</div>
+                    </div>
+                </div>
+                <div class="ai-params">
+                    <div class="label">AI Parameters</div>
+                    <code>Midjourney: --ar 16:9 --v 6 --style raw --s 200</code>
+                    <code class="negative">Negative: --no text, watermark, cartoon, anime, modern courtroom, plastic</code>
+                    <code>DALL-E 3: Add "1980s Middle Eastern courtroom, period drama, dramatic revelation scene"</code>
+                    <code>Flux: Add "photorealistic, 1980s courtroom, period drama, dramatic tension"</code>
+                </div>
+                <div class="notes">
+                    <div class="label">Notes & Revisions</div>
+                    <textarea placeholder="Add your notes here..."></textarea>
+                </div>
+            </div>
+        </div>
+
+        <div class="transition">Transition: Applause erupts</div>
+
+        <!-- Scene 9 -->
+        <div class="scene-card">
+            <div class="scene-header">
+                <h2>SCENE 9 — Acquittal and Applause</h2>
+                <span class="scene-time">37:26</span>
+            </div>
+            <div class="scene-content">
+                <div class="image-placeholder">
+                    <span>📷 Insert Generated Image Here<br>1920 × 1080px (16:9)</span>
+                </div>
+                <div class="narrative">
+                    <div class="label">Narrative</div>
+                    <div class="text">The courtroom erupts in applause for Yousef's courage. Farah smiles through tears of relief. The judge announces acquittal. The mother sits alone, defeated. Abu Yousef embraces his son proudly.</div>
+                </div>
+                <div class="tech-grid">
+                    <div class="tech-item">
+                        <div class="label">Camera</div>
+                        <div class="value">50mm, slightly low angle 5°</div>
+                    </div>
+                    <div class="tech-item">
+                        <div class="label">Lighting</div>
+                        <div class="value">Warm golden flooding, soft fill, halo backlight</div>
+                    </div>
+                    <div class="tech-item">
+                        <div class="label">Composition</div>
+                        <div class="value">Dynamic, Yousef & Farah focal points</div>
+                    </div>
+                    <div class="tech-item">
+                        <div class="label">Depth of Field</div>
+                        <div class="value">Medium f/4, background soft</div>
+                    </div>
+                    <div class="tech-item">
+                        <div class="label">Color Grade</div>
+                        <div class="value">Warm golden, high key, uplifting</div>
+                    </div>
+                    <div class="tech-item">
+                        <div class="label">Mood</div>
+                        <div class="value">Triumph, relief, emotional catharsis</div>
+                    </div>
+                </div>
+                <div class="ai-params">
+                    <div class="label">AI Parameters</div>
+                    <code>Midjourney: --ar 16:9 --v 6 --style raw --s 250</code>
+                    <code class="negative">Negative: --no text, watermark, cartoon, anime, dark lighting, sad</code>
+                    <code>DALL-E 3: Add "triumphant courtroom scene, emotional release, justice served, warm lighting"</code>
+                    <code>Flux: Add "photorealistic, triumphant scene, emotional release, warm lighting"</code>
+                </div>
+                <div class="notes">
+                    <div class="label">Notes & Revisions</div>
+                    <textarea placeholder="Add your notes here..."></textarea>
+                </div>
+            </div>
+        </div>
+
+        <div class="transition">Transition: Fade to garden, golden hour</div>
+
+        <!-- Scene 10 -->
+        <div class="scene-card">
+            <div class="scene-header">
+                <h2>SCENE 10 — The Happy Ending</h2>
+                <span class="scene-time">39:44</span>
+            </div>
+            <div class="scene-content">
+                <div class="image-placeholder">
+                    <span>📷 Insert Generated Image Here<br>1920 × 1080px (16:9)</span>
+                </div>
+                <div class="narrative">
+                    <div class="label">Narrative</div>
+                    <div class="text">The final scene in a beautiful Kuwaiti garden. Yousef and Farah in wedding attire smile together. Abu Yousef watches with pride. The mother stands nearby with remorseful acceptance. Children play happily.</div>
+                </div>
+                <div class="tech-grid">
+                    <div class="tech-item">
+                        <div class="label">Camera</div>
+                        <div class="value">35mm wide → 85mm couple portrait</div>
+                    </div>
+                    <div class="tech-item">
+                        <div class="label">Lighting</div>
+                        <div class="value">Golden hour natural, soft backlight</div>
+                    </div>
+                    <div class="tech-item">
+                        <div class="label">Composition</div>
+                        <div class="value">Balanced, couple centered, family framing</div>
+                    </div>
+                    <div class="tech-item">
+                        <div class="label">Depth of Field</div>
+                        <div class="value">Shallow f/2.8 for portraits</div>
+                    </div>
+                    <div class="tech-item">
+                        <div class="label">Color Grade</div>
+                        <div class="value">Warm golden hour, lush greens, romantic</div>
+                    </div>
+                    <div class="tech-item">
+                        <div class="label">Mood</div>
+                        <div class="value">Joy, peace, family unity, happy resolution</div>
+                    </div>
+                </div>
+                <div class="ai-params">
+                    <div class="label">AI Parameters</div>
+                    <code>Midjourney: --ar 16:9 --v 6 --style raw --s 180</code>
+                    <code class="negative">Negative: --no text, watermark, cartoon, anime, dark, sad, winter</code>
+                    <code>DALL-E 3: Add "golden hour wedding scene, joyful family gathering, peaceful garden, romantic atmosphere"</code>
+                    <code>Flux: Add "photorealistic, golden hour, wedding scene, joyful family, romantic"</code>
+                </div>
+                <div class="notes">
+                    <div class="label">Notes & Revisions</div>
+                    <textarea placeholder="Add your notes here..."></textarea>
+                </div>
+            </div>
+        </div>
+
+        <!-- Revision Tracking -->
+        <div class="revision-section">
+            <h2>REVISION TRACKING</h2>
+            <table class="revision-table">
+                <thead>
+                    <tr>
+                        <th>Scene</th>
+                        <th>Issue Found</th>
+                        <th>Severity</th>
+                        <th>Action Taken</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>1</td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                    </tr>
+                    <tr>
+                        <td>2</td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                    </tr>
+                    <tr>
+                        <td>3</td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                    </tr>
+                    <tr>
+                        <td>4</td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                    </tr>
+                    <tr>
+                        <td>5</td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                    </tr>
+                    <tr>
+                        <td>6</td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                    </tr>
+                    <tr>
+                        <td>7</td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                    </tr>
+                    <tr>
+                        <td>8</td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                    </tr>
+                    <tr>
+                        <td>9</td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                    </tr>
+                    <tr>
+                        <td>10</td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                    </tr>
+                </tbody>
+            </table>
+            <p style="margin-top: 15px; font-size: 0.85em; color: #888;">
+                <span class="severity-critical"> Critical</span> — Wrong character, period error, major AI artifact &nbsp;|&nbsp;
+                <span class="severity-moderate">🟡 Moderate</span> — Lighting mismatch, color grade off &nbsp;|&nbsp;
+                <span class="severity-minor">🟢 Minor</span> — Small detail adjustment, parameter tweak
+            </p>
+        </div>
+
+        <!-- Delivery Checklist -->
+        <div class="checklist-section">
+            <h2>EXPORT & DELIVERY CHECKLIST</h2>
+            <ul class="checklist">
+                <li>10 high-resolution images (1920x1080px minimum)</li>
+                <li>Storyboard PDF with all scenes in sequence</li>
+                <li>Character reference sheet</li>
+                <li>Color palette guide</li>
+                <li>AI parameter documentation</li>
+                <li>Revision notes (if applicable)</li>
+                <li>Source files (if using Figma/Canva)</li>
+            </ul>
+            <p style="margin-top: 20px; font-size: 0.85em; color: #888;">
+                <strong>File Naming Convention:</strong><br>
+                beautiful-maid-scene-01-introduction.png<br>
+                beautiful-maid-scene-02-family.png<br>
+                beautiful-maid-scene-03-call.png<br>
+                beautiful-maid-scene-04-arrival.png<br>
+                beautiful-maid-scene-05-jealousy.png<br>
+                beautiful-maid-scene-06-birthday.png<br>
+                beautiful-maid-scene-07-theft.png<br>
+                beautiful-maid-scene-08-courtroom.png<br>
+                beautiful-maid-scene-09-acquittal.png<br>
+                beautiful-maid-scene-10-ending.png
+            </p>
+        </div>
+    </div>
+
+    <script>
+        // Simple interactivity for checkboxes
+        document.querySelectorAll('.checklist li').forEach(item => {
+            item.addEventListener('click', function() {
+                this.classList.toggle('checked');
+            });
+        });
+
+        // Auto-save notes to localStorage
+        document.querySelectorAll('textarea').forEach(textarea => {
+            const sceneCard = textarea.closest('.scene-card');
+            const sceneNumber = sceneCard ? Array.from(document.querySelectorAll('.scene-card')).indexOf(sceneCard) + 1 : '';
+            const storageKey = `scene-${sceneNumber}-notes`;
+
+            // Load saved notes
+            const savedNotes = localStorage.getItem(storageKey);
+            if (savedNotes) {
+                textarea.value = savedNotes;
+            }
+
+            // Save on input
+            textarea.addEventListener('input', function() {
+                localStorage.setItem(storageKey, this.value);
+            });
+        });
+
+        // Print functionality
+        function printStoryboard() {
+            window.print();
+        }
+
+        // Add print button
+        const printBtn = document.createElement('button');
+        printBtn.textContent = '🖨️ Print Storyboard';
+        printBtn.style.cssText = 'position: fixed; bottom: 20px; right: 20px; padding: 12px 24px; background: #d4a574; color: #1a1a1a; border: none; border-radius: 8px; cursor: pointer; font-size: 1em; font-weight: bold; box-shadow: 0 4px 12px rgba(0,0,0,0.3); z-index: 1000;';
+        printBtn.onclick = printStoryboard;
+        document.body.appendChild(printBtn);
+    </script>
+</body>
+</html>
